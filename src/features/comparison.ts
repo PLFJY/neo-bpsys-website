@@ -20,7 +20,7 @@ export const comparisonConfig = {
   productName: "neo-bpsys-wpf",
   commercialMonthlyCny: 179,
   commercialPlan: "PRO",
-  maintenanceYears: 5,
+  maintenanceYears: 4,
   tournamentCount: 100,
 };
 
@@ -57,7 +57,7 @@ export const comparisonRows: ComparisonRow[] = [
   },
   {
     id: "maintenance", label: text("持续维护时间", "Maintenance history", "継続開発の実績"),
-    product: cell("neutral", `${comparisonConfig.maintenanceYears} 年以上，历经多代产品迭代`, `${comparisonConfig.maintenanceYears}+ years across multiple product generations`, `${comparisonConfig.maintenanceYears} 年以上、複数世代にわたり改良`),
+    product: cell("neutral", `${comparisonConfig.maintenanceYears} 年，历经多代产品迭代`, `${comparisonConfig.maintenanceYears} years across multiple product generations`, `${comparisonConfig.maintenanceYears} 年、複数世代にわたり改良`),
     commercial: cell("neutral", "进入第五人格市场不足一年", "Less than a year in the Identity V market", "第五人格向けの提供開始から 1 年未満"),
   },
   {
