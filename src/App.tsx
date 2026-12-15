@@ -8,6 +8,7 @@ import { PartnersSection } from "./components/PartnersSection";
 import { PromoSection } from "./components/PromoSection";
 import { ProjectOrigins } from "./components/ProjectOrigins";
 import { UserShowcase } from "./components/UserShowcase";
+import { FeatureShowcase } from "./components/FeatureShowcase";
 
 type ThemeMode = "system" | "dark" | "light";
 
@@ -178,6 +179,8 @@ export default function App() {
         githubDisabled={githubDisabled}
         downloadLinks={downloadLinks}
       />
+
+      <FeatureShowcase lang={lang} />
 
       <PromoSection promo={promoByLang[lang]} />
 

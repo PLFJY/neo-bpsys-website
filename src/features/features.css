@@ -1,0 +1,507 @@
+.feature-showcase {
+  --feature-width: 1240px;
+  --feature-gutter: clamp(24px, 4vw, 64px);
+  padding-block: clamp(48px, 6vw, 96px) 24px;
+}
+
+.feature-showcase .feature-heading {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.feature-section {
+  width: min(var(--feature-width), calc(100% - var(--feature-gutter) * 2));
+  margin-inline: auto;
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.feature-section-heading {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.feature-showcase p {
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  margin: 20px 0 0;
+}
+
+.feature-screenshot,
+.community-designs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-screenshot {
+  border-radius: 6px;
+}
+
+.editor-scroll-frame {
+  perspective: 1600px;
+}
+
+.editor-scroll-image {
+  transform-origin: center 35%;
+}
+
+.broadcast-scene {
+  --feature-nav-height: 74px;
+  height: calc(210svh - var(--feature-nav-height));
+  position: relative;
+}
+
+.broadcast-stage {
+  position: sticky;
+  top: var(--feature-nav-height);
+  height: calc(100svh - var(--feature-nav-height));
+  isolation: isolate;
+}
+
+.scene-inner {
+  position: relative;
+  width: min(var(--feature-width), calc(100% - var(--feature-gutter) * 2));
+  height: 100%;
+  margin-inline: auto;
+}
+
+.scene-heading,
+.designer-heading {
+  padding-top: clamp(24px, 4svh, 44px);
+}
+
+.broadcast-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.broadcast-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.3fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  position: relative;
+  width: 100%;
+  margin-block: auto;
+}
+
+.broadcast-start,
+.broadcast-images,
+.broadcast-layer {
+  aspect-ratio: 16 / 9;
+}
+
+.broadcast-start {
+  width: 100%;
+}
+
+.broadcast-images {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.broadcast-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.99);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.broadcast-images img.is-selected {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.broadcast-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform-origin: top left;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.broadcast-selector {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.broadcast-selector button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 8px 18px;
+  min-height: 44px;
+  color: var(--text-secondary);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.broadcast-selector button:hover {
+  background: var(--surface-dark);
+  color: var(--text-primary);
+}
+
+.broadcast-selector button[aria-pressed="true"] {
+  color: var(--text-primary);
+  background: var(--surface-dark);
+  border-color: var(--primary-light);
+}
+
+.broadcast-selector button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.broadcast-windows {
+  margin: 0 0 68px;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  display: grid;
+  gap: 16px;
+}
+
+.broadcast-windows li::marker {
+  color: var(--accent-color);
+  font-size: 0.7em;
+}
+
+.designer-heading {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.designer-visual {
+  position: absolute;
+  width: min(100%, calc((100svh - var(--feature-nav-height) - 164px) * 1.6766467));
+  left: 50%;
+  top: calc(50% + 44px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.designer-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.designer-canvas {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #202020;
+}
+
+.community-section > .feature-heading,
+.workflow-section > .feature-heading,
+.integration-section > .feature-heading {
+  margin-bottom: 48px;
+}
+
+.community-designs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.community-designs figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.community-designs img {
+  background: #000;
+}
+
+.community-designs figcaption {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  min-height: 1.6em;
+}
+
+.workflow-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.37fr) minmax(0, 0.63fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.workflow-row + .workflow-row {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+@media (min-width: 901px) and (min-height: 701px) {
+  .workflow-section > .feature-heading {
+    position: sticky;
+    top: var(--feature-nav-height, 76px);
+    z-index: 3;
+    padding-block: 20px;
+    background: var(--background-dark);
+  }
+  .workflow-row {
+    min-height: min(76svh, 760px);
+  }
+  .workflow-row + .workflow-row {
+    margin-top: 48px;
+  }
+  .workflow-copy {
+    position: sticky;
+    top: calc(var(--feature-nav-height, 76px) + 148px);
+  }
+}
+
+.workflow-copy h3,
+.feature-integrations h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.workflow-row-2 {
+  grid-template-columns: minmax(0, 0.63fr) minmax(220px, 0.37fr);
+}
+
+.workflow-row-2 .workflow-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.workflow-row-2 .workflow-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.feature-showcase .workflow-note {
+  margin-top: 16px;
+  font-size: 0.875rem;
+}
+
+.feature-integrations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 7vw, 96px);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.feature-integrations article {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.feature-integrations svg {
+  flex-shrink: 0;
+  margin-top: 5px;
+  color: var(--accent-color);
+}
+
+.feature-integrations h3 {
+  font-size: 1.375rem;
+}
+
+.feature-integrations p {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+/* No time-based transition here: each frame follows native scroll in either
+   direction. Wrappers retain their full dimensions while screenshots move. */
+.feature-showcase [data-scroll-part] {
+  backface-visibility: hidden;
+}
+
+@media (min-width: 1600px) {
+  .broadcast-windows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .broadcast-layout {
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 0.32fr);
+  }
+}
+
+@media (min-width: 701px) {
+  .broadcast-scene:not(.is-static) .scene-inner {
+    width: min(var(--feature-width), calc(100% - var(--feature-gutter) * 2), calc((100svh - var(--feature-nav-height) - 240px) * 2.25));
+  }
+}
+
+@media (max-width: 900px) {
+  .broadcast-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 0.3fr);
+    gap: 28px;
+  }
+  .broadcast-windows {
+    font-size: 1rem;
+    gap: 12px;
+  }
+  .workflow-row,
+  .workflow-row-2 {
+    grid-template-columns: minmax(200px, 0.36fr) minmax(0, 0.64fr);
+    gap: 32px;
+  }
+  .workflow-row-2 .workflow-copy,
+  .workflow-row-2 .workflow-image {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .broadcast-scene {
+    height: calc(190svh - var(--feature-nav-height));
+  }
+  .broadcast-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .broadcast-selector {
+    margin-top: 16px;
+  }
+  .broadcast-selector button {
+    padding-inline: 10px;
+    font-size: 0.9375rem;
+  }
+  .broadcast-windows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    column-gap: 28px;
+    row-gap: 8px;
+    font-size: 0.9375rem;
+  }
+  .broadcast-windows li:last-child {
+    grid-column: 1 / -1;
+  }
+  .designer-visual {
+    top: 48%;
+  }
+  .community-designs,
+  .workflow-row,
+  .workflow-row-2,
+  .feature-integrations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .community-designs {
+    gap: 40px;
+  }
+  .workflow-row {
+    gap: 24px;
+  }
+  .workflow-copy {
+    max-width: 520px;
+  }
+  .feature-section-heading {
+    margin-bottom: 28px;
+  }
+  .feature-showcase p {
+    font-size: 1rem;
+  }
+  .feature-showcase .workflow-note {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .broadcast-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .broadcast-selector button {
+    padding-inline: 6px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Reduced motion and short landscape windows keep both chapters in document
+   flow, with no sticky dwell or animated travel. Selection is still shared. */
+.broadcast-scene.is-static {
+  height: auto;
+}
+
+.is-static .broadcast-stage {
+  position: relative;
+  top: auto;
+  height: auto;
+}
+
+.is-static .broadcast-intro {
+  gap: 0;
+  height: auto;
+}
+
+.is-static .broadcast-layout {
+  position: static;
+  margin-top: 48px;
+}
+
+.is-static .designer-heading {
+  position: static;
+  padding-top: clamp(80px, 10vw, 140px);
+  opacity: 1;
+  visibility: visible;
+}
+
+.is-static .designer-visual {
+  position: relative;
+  width: 100%;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin-top: 40px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.is-static .designer-canvas .broadcast-images {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-showcase .broadcast-images img,
+  .feature-showcase .broadcast-selector button {
+    transition: none;
+  }
+  .feature-showcase [data-scroll-part] {
+    opacity: 1;
+    transform: none;
+  }
+  .feature-showcase .workflow-section > .feature-heading,
+  .feature-showcase .workflow-copy {
+    position: static;
+  }
+  .feature-showcase .workflow-row {
+    min-height: 0;
+  }
+}
