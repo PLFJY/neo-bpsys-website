@@ -182,11 +182,11 @@ export default function App() {
 
       <FeatureShowcase lang={lang} />
 
+      <UserShowcase title={copy.usersTitle} subtitle={subtitle} tournaments={tournaments} />
+
       <PromoSection promo={promoByLang[lang]} />
 
       <ProjectOrigins title={copy.timelineTitle} timeline={copy.timeline} />
-
-      <UserShowcase title={copy.usersTitle} subtitle={subtitle} tournaments={tournaments} />
 
       <LeadDeveloper
         title={copy.authorTitle}

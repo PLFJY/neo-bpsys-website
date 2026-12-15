@@ -181,6 +181,9 @@ export function useFeatureScroll() {
           scene.targets.image.style.opacity = String(0.4 + 0.6 * eased);
           scene.targets.copy.style.transform = `translate3d(0, ${28 * remaining * strength}px, 0)`;
           scene.targets.copy.style.opacity = String(0.6 + 0.4 * eased);
+        } else if (scene.type === "comparison") {
+          scene.targets.table.style.transform = `translate3d(0, ${24 * remaining * strength}px, 0)`;
+          scene.targets.table.style.opacity = String(0.75 + 0.25 * eased);
         }
       }
     };

@@ -107,7 +107,7 @@ export const featureCopy: Record<Lang, FeatureCopy> = {
 // Replace these values when author credits are available. Shared by all locales.
 export const showcaseWorks = [
   { image: "showcase-1", author: "ACS 档案馆秘闻 矢量工作室灯泡、林枫制作"},
-  { image: "showcase-2", author: "IGL 赛事" },
+  { image: "showcase-2", author: "IGAL 赛事" },
 ] as const;
 
 export const featureAsset = (lang: Lang, name: string) => `/assets/features/${lang}/${name}.webp`;

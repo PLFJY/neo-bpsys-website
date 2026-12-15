@@ -3,6 +3,7 @@ import type { Lang } from "../data";
 import { designerCanvas, featureAsset, featureCopy, showcaseWorks } from "../features/copy";
 import { useDesignerMotion, useFeatureScroll, useStaticScene } from "../features/motion";
 import "../features/features.css";
+import { ProductComparison } from "./ProductComparison";
 
 const previewFiles = ["frontend-bp", "fronted-cutscene"] as const;
 
@@ -206,6 +207,7 @@ export function FeatureShowcase({ lang }: { lang: Lang }) {
           </article>
         </div>
       </section>
+      <ProductComparison lang={lang} />
     </div>
   );
 }
