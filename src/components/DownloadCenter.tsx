@@ -28,7 +28,7 @@ export function DownloadCenter({
   const downloadDisabled = !isWindows || githubDisabled;
 
   return (
-    <section className="hero">
+    <section className="hero" id="download-center">
       <div className="hero-bg" />
       <div className="hero-content">
         <img src="/icon.png" alt="软件图标" className="software-icon" />
