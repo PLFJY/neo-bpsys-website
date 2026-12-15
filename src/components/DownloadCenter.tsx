@@ -1,14 +1,14 @@
 import { Button, FluentProvider, MessageBar, MessageBarBody, Tooltip } from '@fluentui/react-components';
 import { ArrowDownload20Regular, Link20Regular } from '@fluentui/react-icons';
-import { darkTheme } from '../design/theme';
+import { darkTheme, lightTheme } from '../design/theme';
 import type { Copy } from '../data';
 export type DownloadInfo = { github: string; proxy1: string; proxy2: string; proxy3: string };
-type DownloadCenterProps = { heroCopy: Copy['hero']; isZh: boolean; isWindows: boolean; versionText: string; githubDisabled: boolean; downloadLinks: DownloadInfo };
-export function DownloadCenter({ heroCopy, isZh, isWindows, versionText, githubDisabled, downloadLinks }: DownloadCenterProps) {
+type DownloadCenterProps = { heroCopy: Copy['hero']; isZh: boolean; isWindows: boolean; versionText: string; githubDisabled: boolean; downloadLinks: DownloadInfo; resolvedTheme: "light" | "dark" };
+export function DownloadCenter({ heroCopy, isZh, isWindows, versionText, githubDisabled, downloadLinks, resolvedTheme }: DownloadCenterProps) {
   const disabled = !isWindows || githubDisabled;
   const reason = !isWindows ? heroCopy.unsupportedTitle : githubDisabled ? heroCopy.githubDisabledTitle : heroCopy.downloadNow;
   return (
-    <FluentProvider applyStylesToPortals={false} theme={darkTheme} className="hero" role="region" aria-labelledby="product-name">
+    <FluentProvider applyStylesToPortals={false} theme={resolvedTheme === "light" ? lightTheme : darkTheme} className="hero" role="region" aria-labelledby="product-name">
       <div className="hero-bg" aria-hidden="true" />
       <div className="hero-content">
         <img src="/icon.png" alt="" width="104" height="104" className="software-icon" />

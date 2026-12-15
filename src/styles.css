@@ -15,9 +15,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .nav-links .fui-Button svg { flex-shrink: 0; }
 .iconify { font-size: 20px; flex-shrink: 0; }
 .hero { position: relative; isolation: isolate; min-height: min(880px, calc(100svh - 72px)); display: grid; place-items: center; padding: 72px 24px 88px; text-align: center; overflow: hidden; background: var(--colorNeutralBackground1); }
-.hero-bg { position: absolute; inset: 0; z-index: -1; background: url('/preview.png') center 45% / cover no-repeat; }
-/* A media scrim stays dark in both themes; the original image keeps its color. */
+.hero-bg { position: absolute; inset: 0; z-index: -1; background: url('/home_dark.png') center 45% / cover no-repeat; }
+html[data-theme='light'] .hero-bg { background-image: url('/home_light.png'); }
+/* Scrims keep foreground content legible over the application screenshots. */
 .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 30%), rgb(0 0 0 / 60%)), radial-gradient(ellipse at center, rgb(0 0 0 / 60%), transparent 85%); }
+html[data-theme='light'] .hero-bg::after { background: rgb(245 245 245 / 82%); }
 .hero-content { width: min(100%, 800px); }
 .software-icon { display: block; width: 104px; height: 104px; margin: 0 auto 24px; }
 .software-name { margin: 0 0 20px; color: var(--colorNeutralForeground1); font-size: clamp(36px, 4.8vw, 64px); font-weight: var(--fontWeightSemibold); line-height: 1.15; letter-spacing: -0.025em; }

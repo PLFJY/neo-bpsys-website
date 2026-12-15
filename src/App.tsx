@@ -146,6 +146,7 @@ export default function App() {
       <main id="main">
         <DownloadCenter
         heroCopy={copy.hero}
+        resolvedTheme={resolvedTheme}
         isZh={isZh}
         isWindows={isWindows}
         versionText={versionText}
