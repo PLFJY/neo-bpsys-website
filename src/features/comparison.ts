@@ -2,7 +2,7 @@ import type { Lang } from "../data";
 
 type Localized = Record<Lang, string>;
 type CellStatus = "supported" | "limited" | "neutral" | "unknown";
-export type ComparisonCell = { text: Localized; status: CellStatus };
+export type ComparisonCell = { text: Localized; status: CellStatus; icon?: "cross" };
 export type ComparisonRow = {
   id: string;
   label: Localized;
@@ -18,8 +18,6 @@ const cell = (status: CellStatus, zh: string, en: string, ja: string): Compariso
 // price/feature updates do not require editing the rendering component.
 export const comparisonConfig = {
   productName: "neo-bpsys-wpf",
-  commercialMonthlyCny: 179,
-  commercialPlan: "PRO",
   maintenanceYears: 4,
   tournamentCount: 100,
 };
@@ -29,21 +27,39 @@ export const comparisonCopy = {
   item: text("对比项目", "Comparison", "比較項目"),
   commercial: text("其他商业方案", "Other commercial solutions", "他の商用サービス"),
   free: text("完全免费", "Free", "完全無料"),
-  monthly: text("/ 月", "/ month", "/ 月"),
-  proEdition: text("{plan} 版", "{plan} plan", "{plan} プラン"),
+  commercialCost: text("按产品及订阅计划收费", "Pricing varies by product and plan", "製品・プランにより料金が異なる"),
+  commercialNote: text("其他商业方案的功能与收费情况因产品及订阅计划而异。", "Features and pricing of other commercial solutions vary by product and subscription plan.", "他の商用サービスの機能と料金は、製品およびサブスクリプションプランによって異なります。"),
   fee: text("使用费用", "Cost", "利用料金"),
   supported: text("支持", "Supported", "対応"),
   scrollLabel: text("产品功能对比表", "Product comparison table", "製品比較表"),
   closing: text("专业，不应成为付费特权。", "Professional tools shouldn’t be a paid privilege.", "プロの機能を、有料の特権にしない。"),
 };
 
-const unpublished = () => cell("limited", "未公开相关功能", "No published feature information", "該当機能の公開情報なし");
+const unpublished = (): ComparisonCell => ({
+  ...cell("unknown", "未公开相关功能", "No published feature information", "該当機能の公開情報なし"),
+  icon: "cross",
+});
 
 export const comparisonRows: ComparisonRow[] = [
   {
     id: "basic-overlays", label: text("基础直播画面", "Basic broadcast overlays", "基本の配信画面"),
     product: cell("supported", "", "", ""),
     commercial: cell("supported", "", "", ""),
+  },
+  {
+    id: "intermission-overlays", label: text("赛间展示画面", "Intermission overlays", "試合間の配信画面"),
+    product: cell("supported", "免费提供", "Included for free", "無料で利用可能"),
+    commercial: cell("limited", "付费解锁", "Paid unlock", "有料で利用可能"),
+  },
+  {
+    id: "post-game-overlays", label: text("赛后数据展示", "Post-game statistics display", "試合後の統計データ表示"),
+    product: cell("supported", "免费提供", "Included for free", "無料で利用可能"),
+    commercial: cell("limited", "付费解锁", "Paid unlock", "有料で利用可能"),
+  },
+  {
+    id: "player-portraits", label: text("选手定妆照", "Player portraits", "選手の宣材写真"),
+    product: cell("supported", "免费提供", "Included for free", "無料で利用可能"),
+    commercial: cell("limited", "部分方案付费解锁", "Paid unlock in some solutions", "一部サービスでは有料"),
   },
   {
     id: "source", label: text("开源", "Source code", "ソースコード"),
@@ -53,27 +69,27 @@ export const comparisonRows: ComparisonRow[] = [
   {
     id: "framework", label: text("应用框架", "Application framework", "アプリケーション基盤"),
     product: cell("neutral", "WPF 原生桌面应用", "Native WPF desktop application", "WPF ネイティブデスクトップアプリ"),
-    commercial: cell("neutral", "Electron 网页封装", "Electron web wrapper", "Electron による Web アプリのラップ"),
+    commercial: cell("neutral", "部分采用 Web 技术封装", "Some wrap web-based interfaces", "一部は Web 技術でラップ"),
   },
   {
     id: "maintenance", label: text("持续维护时间", "Maintenance history", "継続開発の実績"),
     product: cell("neutral", `${comparisonConfig.maintenanceYears} 年，历经多代产品迭代`, `${comparisonConfig.maintenanceYears} years across multiple product generations`, `${comparisonConfig.maintenanceYears} 年、複数世代にわたり改良`),
-    commercial: cell("neutral", "进入第五人格市场不足一年", "Less than a year in the Identity V market", "第五人格向けの提供開始から 1 年未満"),
+    commercial: cell("neutral", "因产品而异", "Varies by product", "製品によって異なる"),
   },
   {
     id: "users", label: text("用户规模", "Tournament adoption", "利用実績"),
     product: cell("neutral", `${comparisonConfig.tournamentCount}+ 赛事使用`, `Used by ${comparisonConfig.tournamentCount}+ tournaments`, `${comparisonConfig.tournamentCount} 以上の大会で利用`),
     commercial: cell("unknown", "暂无公开数据", "No public figures", "公開データなし"),
   },
-    {
+  {
     id: "watermark", label: text("平台水印", "Platform watermark", "プラットフォームの透かし"),
     product: cell("supported", "无平台水印", "No platform watermark", "プラットフォームの透かしなし"),
-    commercial: cell("limited", "付费去除", "Paid removal", "削除は有料"),
+    commercial: cell("limited", "部分方案付费去除", "Paid removal in some solutions", "一部サービスでは削除が有料"),
   },
   {
     id: "customization", label: text("UI 自定义", "UI customization", "UI カスタマイズ"),
     product: cell("supported", "自由编辑控件、布局、字体及数据绑定", "Freely edit controls, layouts, fonts and data bindings", "コントロール、レイアウト、フォント、データバインドを自由に編集"),
-    commercial: cell("limited", "付费解锁背景与配色", "Paid access to backgrounds and colors", "背景・配色の変更は有料"),
+    commercial: cell("limited", "部分方案付费解锁", "Paid unlock in some solutions", "一部サービスでは有料"),
   },
   {
     id: "designer", label: text("可视化 UI 设计器", "Visual UI designer", "ビジュアル UI デザイナー"),
@@ -101,19 +117,14 @@ export const comparisonRows: ComparisonRow[] = [
     commercial: unpublished(),
   },
   {
-    id: "rooms", label: text("赛事房间限制", "Tournament room limits", "大会ルームの制限"),
+    id: "rooms", label: text("赛事使用规模", "Tournament usage scale", "大会での利用規模"),
     product: cell("supported", "本地管理，无订阅配额", "Managed locally, no subscription quotas", "ローカル管理、サブスクリプションによる上限なし"),
-    commercial: cell("limited", "按付费等级限制", "Limited by subscription tier", "有料プランごとに上限あり"),
-  },
-  {
-    id: "automatic-bp", label: text("自动 BP", "Automatic BP", "自動 BP"),
-    product: cell("supported", "免费提供", "Included for free", "無料で利用可能"),
-    commercial: cell("limited", "仅付费版提供", "Paid plans only", "有料プランのみ"),
+    commercial: cell("limited", "部分方案按订阅等级限制", "Some solutions impose subscription-tier limits", "一部サービスではプランごとに上限あり"),
   },
   {
     id: "api", label: text("开放接口", "Open API", "公開 API"),
-    product: cell("supported", "免费开放 Plugin SDK", "Free access to the Plugin SDK", "Plugin SDK を無料で公開"),
-    commercial: cell("limited", `${comparisonConfig.commercialPlan} 版及以上`, `${comparisonConfig.commercialPlan} plan or above`, `${comparisonConfig.commercialPlan} プラン以上`),
+    product: cell("supported", "免费开放（Plugin SDK）", "Free access (Plugin SDK)", "無料で公開（Plugin SDK）"),
+    commercial: cell("limited", "部分方案付费解锁", "Paid unlock in some solutions", "一部サービスでは有料"),
   },
   {
     id: "extensions", label: text("第三方功能扩展", "Third-party extensions", "外部機能による拡張"),

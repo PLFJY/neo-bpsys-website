@@ -8,7 +8,7 @@ import comparisonIcons from "../features/comparison-icons.json";
 addCollection(comparisonIcons);
 
 function CellValue({ value, lang }: { value: ComparisonCell; lang: Lang }) {
-  const hasIcon = value.status === "supported" || value.status === "limited";
+  const hasIcon = value.status === "supported" || value.status === "limited" || value.icon === "cross";
   const label = value.text[lang];
   const iconOnly = hasIcon && !label;
   return (
@@ -59,10 +59,7 @@ export function ProductComparison({ lang }: { lang: Lang }) {
                     </span>
                   </td>
                   <td>
-                    <span className="comparison-price-value">
-                      <span><strong className="comparison-price">¥{comparisonConfig.commercialMonthlyCny}</strong> <span className="comparison-price-period">{copy.monthly[lang]}</span></span>
-                      <span className="comparison-price-plan">{copy.proEdition[lang].replace("{plan}", comparisonConfig.commercialPlan)}</span>
-                    </span>
+                    {copy.commercialCost[lang]}
                   </td>
                 </tr>
                 {remainingRows.map((row) => <DataRow key={row.id} row={row} lang={lang} />)}
@@ -71,6 +68,7 @@ export function ProductComparison({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
+      <p className="comparison-note">{copy.commercialNote[lang]}</p>
       <p className="comparison-closing">{copy.closing[lang]}</p>
     </section>
   );
