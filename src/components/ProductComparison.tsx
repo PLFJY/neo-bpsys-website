@@ -1,19 +1,15 @@
-import { addCollection, Icon } from "@iconify/react";
+import { Checkmark20Regular, Dismiss20Regular } from "@fluentui/react-icons";
 import type { Lang } from "../data";
 import { comparisonConfig, comparisonCopy, comparisonRows, type ComparisonCell, type ComparisonRow } from "../features/comparison";
 import "../features/comparison.css";
-import comparisonIcons from "../features/comparison-icons.json";
-
-// Register the two existing Font Awesome icons locally to avoid network-dependent gaps.
-addCollection(comparisonIcons);
-
 function CellValue({ value, lang }: { value: ComparisonCell; lang: Lang }) {
   const hasIcon = value.status === "supported" || value.status === "limited" || value.icon === "cross";
   const label = value.text[lang];
-  const iconOnly = hasIcon && !label;
+  const StatusIcon = value.status === "supported" ? Checkmark20Regular : Dismiss20Regular;
   return (
     <span className={`comparison-value comparison-value-${value.status}`}>
-      {hasIcon && <Icon icon={value.status === "supported" ? "fa6-solid:check" : "fa6-solid:xmark"} aria-hidden={!iconOnly} role={iconOnly ? "img" : undefined} aria-label={iconOnly ? comparisonCopy.supported[lang] : undefined} />}
+      {hasIcon && <StatusIcon className="comparison-status" aria-hidden="true" />}
+      {hasIcon && !label && <span className="comparison-caption">{comparisonCopy.supported[lang]}</span>}
       {label && <span>{label}</span>}
     </span>
   );
@@ -54,7 +50,7 @@ export function ProductComparison({ lang }: { lang: Lang }) {
                   <th scope="row">{copy.fee[lang]}</th>
                   <td className="comparison-product">
                     <span className="comparison-value comparison-value-supported">
-                      <Icon icon="fa6-solid:check" aria-hidden="true" />
+                      <Checkmark20Regular className="comparison-status" aria-hidden="true" />
                       <strong className="comparison-price">{copy.free[lang]}</strong>
                     </span>
                   </td>

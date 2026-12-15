@@ -1,90 +1,32 @@
-import { Icon } from "@iconify/react";
-import type { Copy } from "../data";
-
-export type DownloadInfo = {
-  github: string;
-  proxy1: string;
-  proxy2: string;
-  proxy3: string;
-};
-
-type DownloadCenterProps = {
-  heroCopy: Copy["hero"];
-  isZh: boolean;
-  isWindows: boolean;
-  versionText: string;
-  githubDisabled: boolean;
-  downloadLinks: DownloadInfo;
-};
-
-export function DownloadCenter({
-  heroCopy,
-  isZh,
-  isWindows,
-  versionText,
-  githubDisabled,
-  downloadLinks,
-}: DownloadCenterProps) {
-  const downloadDisabled = !isWindows || githubDisabled;
-
+import { Button, FluentProvider, MessageBar, MessageBarBody, Tooltip } from '@fluentui/react-components';
+import { ArrowDownload20Regular, Link20Regular } from '@fluentui/react-icons';
+import { darkTheme } from '../design/theme';
+import type { Copy } from '../data';
+export type DownloadInfo = { github: string; proxy1: string; proxy2: string; proxy3: string };
+type DownloadCenterProps = { heroCopy: Copy['hero']; isZh: boolean; isWindows: boolean; versionText: string; githubDisabled: boolean; downloadLinks: DownloadInfo };
+export function DownloadCenter({ heroCopy, isZh, isWindows, versionText, githubDisabled, downloadLinks }: DownloadCenterProps) {
+  const disabled = !isWindows || githubDisabled;
+  const reason = !isWindows ? heroCopy.unsupportedTitle : githubDisabled ? heroCopy.githubDisabledTitle : heroCopy.downloadNow;
   return (
-    <section className="hero">
-      <div className="hero-bg" />
+    <FluentProvider applyStylesToPortals={false} theme={darkTheme} className="hero" role="region" aria-labelledby="product-name">
+      <div className="hero-bg" aria-hidden="true" />
       <div className="hero-content">
-        <img src="/icon.png" alt="软件图标" className="software-icon" />
-        <h1 className="software-name">neo-bpsys-wpf</h1>
-        <p className="software-desc">
-          {heroCopy.desc1}
-          <br />
-          {heroCopy.desc2}
-        </p>
-        <div className="system-requirements">
-          <span>{heroCopy.requirements}</span>
-          <span>{heroCopy.requirementsWindows}</span>
-        </div>
-
-        <a
-          href={isZh ? downloadLinks.proxy1 : downloadLinks.github}
-          className={`download-btn ${downloadDisabled ? "disabled" : ""}`}
-          title={!isWindows ? heroCopy.unsupportedTitle : githubDisabled ? heroCopy.githubDisabledTitle : ""}
-          onClick={(event) => {
-            if (downloadDisabled) event.preventDefault();
-          }}
-        >
-          <div className="download-btn-main">
-            <div className="line1">
-              <Icon icon="fa6-solid:download" />
-              {downloadDisabled ? heroCopy.unsupported : heroCopy.downloadNow}
-            </div>
-            <div className="line2">{versionText}</div>
-          </div>
-        </a>
-
-        {isZh && isWindows && (
-          <div className="backup-download-btn">
-            <a href={downloadLinks.proxy2} className="download-btn2">
-              <Icon icon="fa6-solid:link" />
-              {heroCopy.backup1}
-            </a>
-            <a href={downloadLinks.proxy3} className="download-btn2">
-              <Icon icon="fa6-solid:link" />
-              {heroCopy.backup2}
-            </a>
-            <a
-              href={downloadLinks.github}
-              className={`download-btn2 ${githubDisabled ? "disabled" : ""}`}
-              onClick={(event) => {
-                if (githubDisabled) event.preventDefault();
-              }}
-            >
-              <Icon icon="fa6-solid:link" />
-              {heroCopy.githubFallback}
-            </a>
-          </div>
-        )}
-
-        {githubDisabled && <div className="download-disabled-tip">{heroCopy.disabledTip}</div>}
+        <img src="/icon.png" alt="" width="104" height="104" className="software-icon" />
+        <h1 className="software-name" id="product-name">neo-bpsys-wpf</h1>
+        <p className="software-desc">{heroCopy.desc1}<br />{heroCopy.desc2}</p>
+        <div className="system-requirements"><span>{heroCopy.requirements}</span><span>{heroCopy.requirementsWindows}</span></div>
+        <Tooltip content={reason} relationship="description">
+          <Button as="a" href={disabled ? undefined : isZh ? downloadLinks.proxy1 : downloadLinks.github} appearance="primary" size="large" icon={<ArrowDownload20Regular />} disabledFocusable={disabled} className="download-primary">{disabled ? (!isWindows ? heroCopy.unsupported : heroCopy.githubDisabledTitle) : heroCopy.downloadNow}</Button>
+        </Tooltip>
+        <p className="download-version" aria-live="polite">{versionText}</p>
+        {!isWindows && <p className="download-disabled-tip">{heroCopy.unsupportedTitle}</p>}
+        {isZh && isWindows && <div className="backup-download-btn">
+          <Button as="a" href={downloadLinks.proxy2} appearance="subtle" icon={<Link20Regular />}>{heroCopy.backup1}</Button>
+          <Button as="a" href={downloadLinks.proxy3} appearance="subtle" icon={<Link20Regular />}>{heroCopy.backup2}</Button>
+          <Button as="a" href={githubDisabled ? undefined : downloadLinks.github} disabledFocusable={githubDisabled} appearance="subtle" icon={<Link20Regular />}>{heroCopy.githubFallback}</Button>
+        </div>}
+        {githubDisabled && <MessageBar intent="warning" className="download-message"><MessageBarBody>{heroCopy.disabledTip}</MessageBarBody></MessageBar>}
       </div>
-    </section>
+    </FluentProvider>
   );
 }

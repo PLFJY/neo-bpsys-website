@@ -168,22 +168,22 @@ export function useFeatureScroll() {
         if (scene.type === "editor") {
           const image = scene.targets.image;
           image.style.transform = `perspective(1600px) translate3d(0, ${80 * remaining * strength}px, 0) rotateX(${mobile ? 0 : 7 * remaining}deg) scale(${1 - 0.1 * remaining * strength})`;
-          image.style.opacity = String(0.45 + 0.55 * eased);
+          image.style.opacity = "1";
         } else if (scene.type === "community") {
           const work = scene.targets.work;
           // Move the entire grid together so images and credits stay aligned
           // at every scroll position, including when scrolling in reverse.
           work.style.transform = `translate3d(0, ${32 * remaining * strength}px, 0)`;
-          work.style.opacity = String(0.6 + 0.4 * eased);
+          work.style.opacity = "1";
         } else if (scene.type === "workflow") {
           const direction = scene.index === 1 ? -1 : 1;
           scene.targets.image.style.transform = `translate3d(${direction * 48 * remaining * strength}px, ${24 * remaining * strength}px, 0) scale(${1 - 0.055 * remaining * strength})`;
-          scene.targets.image.style.opacity = String(0.4 + 0.6 * eased);
+          scene.targets.image.style.opacity = "1";
           scene.targets.copy.style.transform = `translate3d(0, ${28 * remaining * strength}px, 0)`;
-          scene.targets.copy.style.opacity = String(0.6 + 0.4 * eased);
+          scene.targets.copy.style.opacity = "1";
         } else if (scene.type === "comparison") {
           scene.targets.table.style.transform = `translate3d(0, ${24 * remaining * strength}px, 0)`;
-          scene.targets.table.style.opacity = String(0.75 + 0.25 * eased);
+          scene.targets.table.style.opacity = "1";
         }
       }
     };

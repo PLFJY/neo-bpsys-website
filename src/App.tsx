@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { FluentProvider } from "@fluentui/react-components";
+import { darkTheme, lightTheme, type ThemeMode } from "./design/theme";
+import { useEffect, useMemo, useState } from "react";
 import { DISCORD_LINK, QQ_LINK, contributors, copyByLang, partners, promoByLang, tournaments, type Lang } from "./data";
 import { ContributorsSection } from "./components/ContributorsSection";
 import { DownloadCenter, type DownloadInfo } from "./components/DownloadCenter";
@@ -10,7 +12,6 @@ import { ProjectOrigins } from "./components/ProjectOrigins";
 import { UserShowcase } from "./components/UserShowcase";
 import { FeatureShowcase } from "./components/FeatureShowcase";
 
-type ThemeMode = "system" | "dark" | "light";
 
 const fallbackDownload =
   "https://github.com/plfjy/neo-bpsys-wpf/releases/latest/download/neo-bpsys-wpf_Installer.exe";
@@ -33,25 +34,19 @@ function detectLangFromLocale(): Lang {
   return "zh";
 }
 
-const nextThemeMode: Record<ThemeMode, ThemeMode> = {
-  light: "dark",
-  dark: "system",
-  system: "light",
-};
-
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
     const saved = localStorage.getItem("neo-lang");
     if (saved === "zh" || saved === "en" || saved === "ja") return saved;
     return detectLangFromLocale();
   });
-  const [themeMode, setThemeMode] = useState<ThemeMode>(
-    (localStorage.getItem("neo-theme") as ThemeMode) ?? "system"
-  );
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    const saved = localStorage.getItem("neo-theme");
+    return saved === "light" || saved === "dark" ? saved : "system";
+  });
   const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia("(prefers-color-scheme: dark)").matches : true
   );
-  const [langOpen, setLangOpen] = useState(false);
   const [isWindows, setIsWindows] = useState(true);
   const [versionText, setVersionText] = useState(copyByLang.zh.hero.loading);
   const [githubDisabled, setGithubDisabled] = useState(false);
@@ -62,7 +57,6 @@ export default function App() {
     proxy3: fallbackDownload,
   });
 
-  const langComboRef = useRef<HTMLDivElement>(null);
   const resolvedTheme = themeMode === "system" ? (systemPrefersDark ? "dark" : "light") : themeMode;
   const copy = copyByLang[lang];
   const isZh = lang === "zh";
@@ -76,15 +70,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onClickOutside = (event: MouseEvent) => {
-      if (!langComboRef.current) return;
-      if (!langComboRef.current.contains(event.target as Node)) setLangOpen(false);
-    };
-    window.addEventListener("mousedown", onClickOutside);
-    return () => window.removeEventListener("mousedown", onClickOutside);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang === "en" ? "en" : "ja";
     document.title = copy.title;
     localStorage.setItem("neo-lang", lang);
@@ -93,6 +78,7 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("neo-theme", themeMode);
     document.documentElement.dataset.theme = resolvedTheme;
+    document.documentElement.style.colorScheme = resolvedTheme;
   }, [resolvedTheme, themeMode]);
 
   useEffect(() => {
@@ -141,16 +127,9 @@ export default function App() {
   );
 
   const currentLangLabel = langItems.find((item) => item.value === lang)?.label ?? "中文";
-  const themeIcon =
-    themeMode === "light"
-      ? "fa6-solid:sun"
-      : themeMode === "dark"
-        ? "fa6-solid:moon"
-        : "fa6-solid:desktop";
-  const themeLabel = themeMode === "light" ? "Light" : themeMode === "dark" ? "Dark" : "System";
-
   return (
-    <div className="page-root">
+    <FluentProvider applyStylesToPortals={false} theme={resolvedTheme === "dark" ? darkTheme : lightTheme} className="page-root">
+      <a className="skip-link" href="#main">{lang === "zh" ? "跳转到主要内容" : lang === "ja" ? "メインコンテンツへ" : "Skip to content"}</a>
       <Navbar
         subtitle={copy.subtitle}
         navCopy={copy.nav}
@@ -159,19 +138,13 @@ export default function App() {
         lang={lang}
         langItems={langItems}
         currentLangLabel={currentLangLabel}
-        langOpen={langOpen}
-        langComboRef={langComboRef}
-        themeIcon={themeIcon}
-        themeLabel={themeLabel}
-        onToggleLangOpen={() => setLangOpen((value) => !value)}
-        onSelectLang={(value) => {
-          setLang(value);
-          setLangOpen(false);
-        }}
-        onCycleTheme={() => setThemeMode((prev) => nextThemeMode[prev])}
+        themeMode={themeMode}
+        onSelectLang={setLang}
+        onSelectTheme={setThemeMode}
       />
 
-      <DownloadCenter
+      <main id="main">
+        <DownloadCenter
         heroCopy={copy.hero}
         isZh={isZh}
         isWindows={isWindows}
@@ -180,15 +153,15 @@ export default function App() {
         downloadLinks={downloadLinks}
       />
 
-      <FeatureShowcase lang={lang} />
+        <FeatureShowcase lang={lang} />
 
-      <UserShowcase title={copy.usersTitle} subtitle={subtitle} tournaments={tournaments} />
+        <UserShowcase title={copy.usersTitle} subtitle={subtitle} tournaments={tournaments} lang={lang} />
 
-      <PromoSection promo={promoByLang[lang]} />
+        <PromoSection promo={promoByLang[lang]} />
 
-      <ProjectOrigins title={copy.timelineTitle} timeline={copy.timeline} />
+        <ProjectOrigins title={copy.timelineTitle} timeline={copy.timeline} />
 
-      <LeadDeveloper
+        <LeadDeveloper
         title={copy.authorTitle}
         authorName={copy.authorName}
         authorRole={copy.authorRole}
@@ -196,8 +169,9 @@ export default function App() {
         authorLinks={copy.authorLinks}
       />
 
-      <ContributorsSection title={copy.contributorsTitle} contributors={contributors} />
-      <PartnersSection title={copy.partnersTitle} partners={partners} websiteLabel={copy.partnerWebsiteLabel} />
-    </div>
+        <ContributorsSection title={copy.contributorsTitle} contributors={contributors} />
+        <PartnersSection title={copy.partnersTitle} partners={partners} websiteLabel={copy.partnerWebsiteLabel} />
+      </main>
+    </FluentProvider>
   );
 }

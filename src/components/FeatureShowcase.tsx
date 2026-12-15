@@ -1,3 +1,5 @@
+import { TabList, Tab } from "@fluentui/react-components";
+import { PlugConnected28Regular, Code24Regular } from "@fluentui/react-icons";
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Lang } from "../data";
 import { designerCanvas, featureAsset, featureCopy, showcaseWorks } from "../features/copy";
@@ -81,18 +83,13 @@ function BroadcastDesigner({ lang }: { lang: Lang }) {
                 <div className="broadcast-start" ref={refs.start}>
                   {isStatic && <PreviewImages lang={sceneLang} selected={selected} />}
                 </div>
-                <div className="broadcast-selector" role="group" aria-label={copy.previewLabel}>
+                <TabList className="broadcast-selector" selectedValue={selected} onTabSelect={(_, data) => setSelected(Number(data.value))} aria-label={copy.previewLabel}>
                   {copy.previews.map((label, index) => (
-                    <button
-                      key={index}
-                      type="button"
-                      aria-pressed={selected === index}
-                      onClick={() => setSelected(index)}
-                    >
+                    <Tab key={index} value={index}>
                       {label}
-                    </button>
+                    </Tab>
                   ))}
-                </div>
+                </TabList>
               </div>
               <ul className="broadcast-windows">
                 {copy.windows.map((name) => <li key={name}>{name}</li>)}
@@ -127,18 +124,6 @@ function BroadcastDesigner({ lang }: { lang: Lang }) {
 
 function Screenshot({ lang, name, alt }: { lang: Lang; name: string; alt: string }) {
   return <img className="feature-screenshot" src={featureAsset(lang, name)} width={1680} height={1002} alt={alt} loading="lazy" decoding="async" />;
-}
-
-function IntegrationIcon({ type }: { type: "plugin" | "web" }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {type === "plugin" ? (
-        <><path d="M9 3v4M15 3v4M6 7h12v4a6 6 0 0 1-6 6v4M6 11h12" /></>
-      ) : (
-        <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4M9 8l-2 2 2 2M15 8l2 2-2 2" /></>
-      )}
-    </svg>
-  );
 }
 
 export function FeatureShowcase({ lang }: { lang: Lang }) {
@@ -198,11 +183,11 @@ export function FeatureShowcase({ lang }: { lang: Lang }) {
         <h2 className="feature-heading" id="integration-title">{copy.integrationTitle}</h2>
         <div className="feature-integrations">
           <article>
-            <IntegrationIcon type="plugin" />
+            <PlugConnected28Regular aria-hidden="true" />
             <div><h3>{copy.pluginsTitle}</h3><p>{copy.pluginsDescription}</p></div>
           </article>
           <article>
-            <IntegrationIcon type="web" />
+            <Code24Regular aria-hidden="true" />
             <div><h3>{copy.webTitle}</h3><p>{copy.webDescription}</p></div>
           </article>
         </div>

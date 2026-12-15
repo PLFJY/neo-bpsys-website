@@ -1,4 +1,4 @@
-import { Icon } from "@iconify/react";
+import { Link20Regular } from "@fluentui/react-icons";
 import type { Partner } from "../data";
 
 type PartnersSectionProps = {
@@ -35,7 +35,7 @@ export function PartnersSection({ title, partners, websiteLabel }: PartnersSecti
             <div className="contributor-contribution">{renderDescription(partner.description)}</div>
             {partner.link && (
               <a href={partner.link} target="_blank" rel="noreferrer" className="contributor-link">
-                <Icon icon="fa6-solid:link" />
+                <Link20Regular />
                 {websiteLabel}
               </a>
             )}

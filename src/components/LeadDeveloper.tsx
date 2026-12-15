@@ -1,3 +1,4 @@
+import { Home20Regular, Document20Regular } from "@fluentui/react-icons";
 import { Icon } from "@iconify/react";
 import type { Copy } from "../data";
 
@@ -19,10 +20,10 @@ export function LeadDeveloper({
   return (
     <section className="author-section">
       <h2 className="section-title">{title}</h2>
-      <div className="author-card acrylic">
+      <div className="author-card">
         <div className="author-header">
-          <img src="/plfjy.png" alt="作者头像" className="author-avatar" />
-          <h2 className="author-name">{authorName}</h2>
+          <img src="/plfjy.png" alt={authorName} className="author-avatar" />
+          <h3 className="author-name">{authorName}</h3>
           <p className="author-title">{authorRole}</p>
         </div>
 
@@ -30,11 +31,11 @@ export function LeadDeveloper({
 
         <div className="author-links">
           <a target="_blank" rel="noreferrer" href="https://plfjy.top/" className="author-link">
-            <Icon icon="fa6-solid:house" />
+            <Home20Regular />
             {authorLinks.home}
           </a>
           <a target="_blank" rel="noreferrer" href="https://blog.plfjy.top/" className="author-link">
-            <Icon icon="fa6-solid:blog" />
+            <Document20Regular />
             {authorLinks.blog}
           </a>
           <a target="_blank" rel="noreferrer" href="https://space.bilibili.com/453909624/" className="author-link">
