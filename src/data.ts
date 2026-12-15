@@ -251,7 +251,7 @@ export const contributors: Contributor[] = [
   {
     avatar: "/assets/avatars/zack.jpg",
     name: "Zack",
-    contribution: "测试 对局引导 多语言 使用文档",
+    contribution: "核心开发组成员",
     link: "https://github.com/ZackZhao233",
   },
   {
@@ -281,12 +281,12 @@ export const contributors: Contributor[] = [
 ];
 
 export const partners: Partner[] = [
-  {
-    avatar: "https://idvevent.cn/logo.svg",
-    name: "第五人格统一赛事平台",
-    description: "面向所有主办方的赛事创建、报名审核、赛程管理一体化平台。",
-    link: "https://idvevent.cn/"
-  },
+  //{
+    //avatar: "https://idvevent.cn/logo.svg",
+    //name: "第五人格统一赛事平台",
+    //description: "面向所有主办方的赛事创建、报名审核、赛程管理一体化平台。",
+    //link: "https://idvevent.cn/"
+  //},
   {
     avatar: "https://free.picui.cn/free/2026/01/05/695b7d4c1dea1.jpg",
     name: "第五人格 ASG 赛事",
