@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DISCORD_LINK, QQ_LINK, contributors, copyByLang, partners, promoByLang, tournaments, type Lang } from "./data";
 import { ContributorsSection } from "./components/ContributorsSection";
+import { FeatureShowcase } from "./components/FeatureShowcase";
 import { DownloadCenter, type DownloadInfo } from "./components/DownloadCenter";
 import { LeadDeveloper } from "./components/LeadDeveloper";
 import { Navbar } from "./components/Navbar";
@@ -169,6 +170,8 @@ export default function App() {
         }}
         onCycleTheme={() => setThemeMode((prev) => nextThemeMode[prev])}
       />
+
+      <FeatureShowcase lang={lang} />
 
       <DownloadCenter
         heroCopy={copy.hero}
